@@ -98,6 +98,13 @@ python3 scripts/check_parity.py
 python3 scripts/check_budget.py
 ```
 
+## 聯絡
+
+- **回報 bug 與提問：** 請開 [GitHub issue](https://github.com/TwoTrees1226/In-house-legal-agent/issues)。
+- **合作、新增產業範本包或其他洽詢：** 請寄信到 jason@lawskey.com。
+
+請不要用 email 或 issue 寄送合約或公司機密資料。本專案不提供法律意見。
+
 ## 授權
 
 Apache-2.0，著作權 2026 HY Wei (hywei.io)。部分內容改編自 Anthropic 以 Apache-2.0 釋出的法務技能；[NOTICE.md](NOTICE.md) 逐項列出來源與改動。
