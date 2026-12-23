@@ -1,0 +1,1 @@
+{"room": "room-rows", "findings": {"decision_type": "buy.saas", "value": 600000, "material_dimensions": ["liability"], "positions": {"liability": "approved"}}, "expect": {"colour": "GREEN", "level": "decide_yourself", "deciders": ["Department Head + Finance"]}}

@@ -1,0 +1,10 @@
+schema = "legal-room/escalation@0.1"
+
+[triggers]
+litigation_or_threat = true
+regulator_or_authority_contact = true
+employment_termination_or_dispute = true
+criminal_exposure = true
+ip_assignment_out = true
+personal_data_breach = true
+amount_above = 10000000

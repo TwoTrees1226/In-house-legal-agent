@@ -1,0 +1,20 @@
+schema = "legal-room/room@0.1"
+mode = "full"
+language = "en"
+pack = "saas-tw"
+
+[entity]
+legal_name = "Example Co., Ltd."
+home_jurisdiction = "TW"
+posture = "sell"
+
+[decider]
+name = "CEO"
+role = "Chief Executive Officer"
+legally_qualified = false
+
+[outside_counsel]
+name = "Outside counsel"
+contact = "counsel@example.com"
+budget_without_asking = 30000
+currency = "TWD"

@@ -1,0 +1,48 @@
+schema = "legal-room/reserved@0.1"
+status = "ships_uncalibrated"
+source = "saas-tw@0.1.0"
+decider = "CEO＋法務窗口"
+
+[R1]
+label = "讓公司承擔公司以外的責任：無上限或被掏空的上限、保證、擔保、資金貸與"
+enabled = true
+guarantee_above = 0
+articles_allow_guarantees = ""
+liquidated_damages_max_pct_of_annual_fees = 0
+
+[R2]
+label = "移轉或限制智財與資料：讓與、專屬授權、原始碼、目的外利用、跨境傳輸、特種個資"
+enabled = true
+assessed_transfer_regions = []
+
+[R3]
+label = "拿走我們的退場權：過長自動續約、最低採購、獨家、最惠待遇、競業、控制權變更、對方可單方修改的文件"
+enabled = true
+max_auto_renew_years = 1
+buyer_min_commitment_above = 0
+buyer_min_commitment_max_months = 12
+restrictive_max_months = 12
+
+[R4]
+label = "準據法或管轄在台灣以外；涉及制裁或出口管制"
+enabled = true
+click_through_carve_out = true
+carve_out_max_value = 0
+
+[R5]
+label = "對方是主管機關或受監管對象：政府、金融機構、醫療、需特許執照"
+enabled = true
+
+[R6]
+label = "重要維度沒有任何已核准的 playbook 列"
+enabled = true
+
+[S1]
+label = "用「還沒做出來的東西」成交：承諾路線圖、付款綁客製開發"
+enabled = true
+
+[S2]
+label = "資安與法遵聲明：尚未取得的認證、現場稽核或滲透測試、過短的事故通知期限、無法兌現的問卷答案"
+enabled = true
+incident_notice_min_hours = 24
+forensic_report_min_hours = 72

@@ -1,0 +1,1 @@
+{"room": "room", "findings": {"contract_type": "settlement", "value": 50000, "escalation_triggers": ["litigation_or_threat"]}, "expect": {"colour": "RED", "set_by": "E", "level": "ask_a_lawyer"}}

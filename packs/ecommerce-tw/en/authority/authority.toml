@@ -1,0 +1,152 @@
+schema = "legal-room/authority@0.1"
+status = "unconfigured"
+currency = "TWD"
+source = "ecommerce-tw@0.1.0"
+state = "template"
+
+[legal_point_person]
+role = ""
+legally_qualified = false
+
+[thresholds.sell]
+bands = [0, 0]
+
+[thresholds.buy]
+bands = [0, 0]
+
+[thresholds.advice]
+bands = [0]
+
+[[row]]
+decision_type = "consumer.terms_change"
+label = "Change the shop's terms of sale, returns policy, privacy notice or membership terms"
+deciders = ["Head of E-commerce + Legal Point Person"]
+legal_role = "consent"
+
+[[row]]
+decision_type = "consumer.campaign"
+label = "Rules for promotions, coupons, spend-and-get gifts, prize draws, flash sales"
+deciders = ["Head of Marketing"]
+legal_role = "review"
+
+[[row]]
+decision_type = "consumer.claims_copy"
+label = "Product pages and ad copy for regulated categories: food, cosmetics, health food, medical devices"
+deciders = ["Head of Marketing + Legal Point Person"]
+legal_role = "consent"
+
+[[row]]
+decision_type = "consumer.order_cancel"
+label = "Cancel consumer orders already formed, for a pricing error, stock-out or similar"
+deciders = ["CEO + Legal Point Person"]
+legal_role = "consent"
+
+[[row]]
+decision_type = "consumer.prepaid_or_subscription"
+label = "Launch subscriptions, auto-renewing memberships, gift vouchers, stored value, cash-like points or long pre-orders"
+deciders = ["CEO + Legal Point Person"]
+legal_role = "consent"
+
+[[row]]
+decision_type = "consumer.complaint"
+label = "Respond to consumer disputes, platform complaints, consumer ombudsman or consumer group letters"
+deciders = ["Head of Customer Service"]
+legal_role = "review"
+
+[[row]]
+decision_type = "platform.join"
+label = "Join or keep using an e-commerce marketplace (click-through seller terms)"
+deciders = ["CEO"]
+legal_role = "review"
+
+[[row]]
+decision_type = "buy.payment"
+label = "Merchant agreements for payment gateways, third-party payment, card acquiring, buy now pay later"
+deciders = ["Head of Finance + CEO"]
+legal_role = "review"
+
+[[row]]
+decision_type = "buy.logistics"
+label = "Logistics, home delivery, convenience-store pickup, warehousing, fulfilment (3PL)"
+side = "buy"
+deciders = ["Head of Operations", "Head of Operations + Head of Finance", "CEO + Head of Finance"]
+legal_role = "review"
+
+[[row]]
+decision_type = "buy.supplier"
+label = "Buying stock from suppliers, contract manufacturing (OEM/ODM), consignment"
+side = "buy"
+deciders = ["Head of Purchasing", "Head of Purchasing + Head of Finance", "CEO + Head of Finance"]
+legal_role = "review"
+
+[[row]]
+decision_type = "buy.kol"
+label = "Influencers, sponsored posts, live-stream selling, content creators"
+side = "buy"
+deciders = ["Head of Marketing", "Head of Marketing + Head of Finance", "CEO"]
+legal_role = "review"
+
+[[row]]
+decision_type = "buy.saas"
+label = "Software subscriptions: shop builder, marketing tools, customer service systems"
+side = "buy"
+deciders = ["Department Head", "Department Head + Head of Finance", "CEO + Head of Finance"]
+legal_role = ["none", "none", "review"]
+
+[[row]]
+decision_type = "marketing.affiliate_program"
+label = "Launch or change an affiliate, referral commission or group-buy leader commission programme"
+deciders = ["Head of Marketing + Legal Point Person"]
+legal_role = "consent"
+
+[[row]]
+decision_type = "sell.b2b"
+label = "Corporate orders, bulk group buys, distribution or wholesale to other businesses"
+side = "sell"
+deciders = ["Head of Sales", "Head of Sales + Head of Finance", "CEO"]
+legal_role = "review"
+
+[[row]]
+decision_type = "nda.mutual_our_paper"
+label = "Our NDA template, not one word changed"
+deciders = ["Any Manager"]
+legal_role = "none"
+
+[[row]]
+decision_type = "nda.other"
+label = "The other side's NDA, or our template with changes"
+deciders = ["Legal Point Person"]
+legal_role = "review"
+
+[[row]]
+decision_type = "legal.respond"
+label = "Data subject requests, platform IP takedown notices, routine questions from authorities"
+deciders = ["Data Protection Lead or Head of E-commerce"]
+legal_role = "review"
+
+[[row]]
+decision_type = "advice.engage_external"
+label = "Engage outside counsel or an accountant for an opinion"
+side = "advice"
+deciders = ["Legal Point Person", "CEO"]
+legal_role = "none"
+
+[[risk_accept]]
+tier = "X0"
+who = "The contract's approver"
+record = false
+
+[[risk_accept]]
+tier = "X1"
+who = "Department Head + Legal Point Person"
+record = true
+
+[[risk_accept]]
+tier = "X2"
+who = "CEO + Legal Point Person"
+record = true
+
+[[risk_accept]]
+tier = "X3"
+who = "CEO + Board + Outside Counsel"
+record = true

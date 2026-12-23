@@ -1,0 +1,1 @@
+{"room": "room-r4-off", "findings": {"contract_type": "msa", "value": 100000, "reserved_triggers": ["R4"], "material_dimensions": [], "positions": {}}, "expect": {"colour": "GREEN"}}

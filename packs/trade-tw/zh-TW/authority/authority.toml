@@ -1,0 +1,152 @@
+schema = "legal-room/authority@0.1"
+status = "unconfigured"
+currency = "TWD"
+source = "trade-tw@0.1.0"
+state = "template"
+
+[legal_point_person]
+role = ""
+legally_qualified = false
+
+[thresholds.sell]
+bands = [0, 0]
+
+[thresholds.buy]
+bands = [0, 0]
+
+[thresholds.credit]
+bands = [0, 0]
+
+[thresholds.claims]
+bands = [0, 0]
+
+[thresholds.advice]
+bands = [0]
+
+[[row]]
+decision_type = "sell.export.our_terms"
+label = "我方報價單、銷售確認書或形式發票，附我方一般交易條件，一字未改"
+side = "sell"
+deciders = ["業務主管", "業務主管 + 財務主管", "總經理"]
+legal_role = "none"
+
+[[row]]
+decision_type = "sell.export.negotiated"
+label = "買方的採購單條款或框架合約，或我方條件被修改"
+side = "sell"
+deciders = ["業務主管 + 法務窗口", "總經理 + 法務窗口", "總經理 + 法務窗口"]
+legal_role = "consent"
+
+[[row]]
+decision_type = "sell.domestic"
+label = "國內企業客戶的銷售"
+side = "sell"
+deciders = ["業務主管", "業務主管 + 財務主管", "總經理"]
+legal_role = ["none", "review", "review"]
+
+[[row]]
+decision_type = "sell.channel.appoint"
+label = "指定海外經銷商、代理商或佣金代理"
+side = "sell"
+deciders = ["總經理 + 法務窗口", "總經理 + 法務窗口", "總經理 + 法務窗口"]
+legal_role = "consent"
+
+[[row]]
+decision_type = "buy.purchase.our_terms"
+label = "我方採購單附我方一般採購條件，一字未改"
+side = "buy"
+deciders = ["採購主管", "採購主管 + 財務主管", "總經理"]
+legal_role = "none"
+
+[[row]]
+decision_type = "buy.purchase.negotiated"
+label = "供應商的銷售條件，或我方採購條件被修改"
+side = "buy"
+deciders = ["採購主管 + 法務窗口", "總經理 + 法務窗口", "總經理 + 法務窗口"]
+legal_role = "review"
+
+[[row]]
+decision_type = "buy.oem_quality"
+label = "OEM 或 ODM 代工、品質協議、模具"
+side = "buy"
+deciders = ["採購主管 + 品保主管", "總經理 + 品保主管", "總經理 + 品保主管 + 法務窗口"]
+legal_role = "review"
+
+[[row]]
+decision_type = "buy.channel.take"
+label = "取得國外品牌在台經銷或代理權"
+side = "buy"
+deciders = ["總經理 + 法務窗口", "總經理 + 法務窗口", "總經理 + 法務窗口"]
+legal_role = "consent"
+
+[[row]]
+decision_type = "buy.logistics"
+label = "承攬運送、報關、倉儲、貨物運輸保險"
+side = "buy"
+deciders = ["船務主管", "船務主管 + 財務主管", "總經理"]
+legal_role = ["none", "none", "review"]
+
+[[row]]
+decision_type = "credit.open_account"
+label = "給客戶放帳額度：記帳、承兌交單、付款交單"
+side = "credit"
+deciders = ["業務主管 + 財務主管", "財務主管 + 總經理", "總經理"]
+legal_role = "none"
+
+[[row]]
+decision_type = "finance.lc"
+label = "信用狀條款確認、修改申請、接受單據瑕疵"
+deciders = ["財務主管"]
+legal_role = "review"
+
+[[row]]
+decision_type = "claims.settle"
+label = "品質、短少、延遲的索賠讓步或和解"
+side = "claims"
+deciders = ["業務主管", "業務主管 + 總經理", "總經理 + 法務窗口"]
+legal_role = ["none", "review", "consent"]
+
+[[row]]
+decision_type = "compliance.screening"
+label = "出口管制與制裁篩檢的判定"
+deciders = ["出口篩檢負責人"]
+legal_role = "review"
+
+[[row]]
+decision_type = "nda.mutual_our_paper"
+label = "我方保密與不繞道範本，一字未改"
+deciders = ["任一主管"]
+legal_role = "none"
+
+[[row]]
+decision_type = "nda.other"
+label = "對方的保密協議，或我方範本被修改"
+deciders = ["法務窗口"]
+legal_role = "review"
+
+[[row]]
+decision_type = "advice.engage_external"
+label = "委任外部律師、公證行或檢驗機構意見"
+side = "advice"
+deciders = ["法務窗口", "總經理"]
+legal_role = "none"
+
+[[risk_accept]]
+tier = "X0"
+who = "該合約的核准人"
+record = false
+
+[[risk_accept]]
+tier = "X1"
+who = "業務主管或採購主管 + 法務窗口"
+record = true
+
+[[risk_accept]]
+tier = "X2"
+who = "總經理 + 法務窗口"
+record = true
+
+[[risk_accept]]
+tier = "X3"
+who = "總經理 + 董事會 + 外部律師"
+record = true

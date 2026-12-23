@@ -1,0 +1,152 @@
+schema = "legal-room/authority@0.1"
+status = "unconfigured"
+currency = "TWD"
+source = "ecommerce-tw@0.1.0"
+state = "template"
+
+[legal_point_person]
+role = ""
+legally_qualified = false
+
+[thresholds.sell]
+bands = [0, 0]
+
+[thresholds.buy]
+bands = [0, 0]
+
+[thresholds.advice]
+bands = [0]
+
+[[row]]
+decision_type = "consumer.terms_change"
+label = "修改網站上的購物條款、退換貨政策、隱私權告知或會員條款"
+deciders = ["電商負責人 + 法務窗口"]
+legal_role = "consent"
+
+[[row]]
+decision_type = "consumer.campaign"
+label = "促銷、折價券、滿額贈、抽獎、限時活動的規則"
+deciders = ["行銷負責人"]
+legal_role = "review"
+
+[[row]]
+decision_type = "consumer.claims_copy"
+label = "食品、化粧品、保健、醫療器材等管制品類的商品頁與廣告用語"
+deciders = ["行銷負責人 + 法務窗口"]
+legal_role = "consent"
+
+[[row]]
+decision_type = "consumer.order_cancel"
+label = "因標錯價、缺貨等原因取消消費者已成立的訂單"
+deciders = ["執行長 + 法務窗口"]
+legal_role = "consent"
+
+[[row]]
+decision_type = "consumer.prepaid_or_subscription"
+label = "推出訂閱、自動續約會員、禮券、儲值金、可折抵現金的點數或長天期預購"
+deciders = ["執行長 + 法務窗口"]
+legal_role = "consent"
+
+[[row]]
+decision_type = "consumer.complaint"
+label = "回覆消費爭議、平台客訴、消保官或消保團體來函"
+deciders = ["客服負責人"]
+legal_role = "review"
+
+[[row]]
+decision_type = "platform.join"
+label = "加入或續用電商平台（點選同意的賣家條款）"
+deciders = ["執行長"]
+legal_role = "review"
+
+[[row]]
+decision_type = "buy.payment"
+label = "金流、第三方支付、信用卡收單、先買後付的商店合約"
+deciders = ["財務負責人 + 執行長"]
+legal_role = "review"
+
+[[row]]
+decision_type = "buy.logistics"
+label = "物流、宅配、超商取貨、倉儲、代出貨（3PL）"
+side = "buy"
+deciders = ["營運負責人", "營運負責人 + 財務負責人", "執行長 + 財務負責人"]
+legal_role = "review"
+
+[[row]]
+decision_type = "buy.supplier"
+label = "向供應商進貨、委託代工（OEM/ODM）、寄賣"
+side = "buy"
+deciders = ["採購負責人", "採購負責人 + 財務負責人", "執行長 + 財務負責人"]
+legal_role = "review"
+
+[[row]]
+decision_type = "buy.kol"
+label = "網紅、業配、直播帶貨、內容創作者合作"
+side = "buy"
+deciders = ["行銷負責人", "行銷負責人 + 財務負責人", "執行長"]
+legal_role = "review"
+
+[[row]]
+decision_type = "buy.saas"
+label = "開店平台、行銷工具、客服系統等軟體訂閱"
+side = "buy"
+deciders = ["部門主管", "部門主管 + 財務負責人", "執行長 + 財務負責人"]
+legal_role = ["none", "none", "review"]
+
+[[row]]
+decision_type = "marketing.affiliate_program"
+label = "推出或修改聯盟行銷、推薦分潤、團購主分潤計畫"
+deciders = ["行銷負責人 + 法務窗口"]
+legal_role = "consent"
+
+[[row]]
+decision_type = "sell.b2b"
+label = "企業採購、團購批量、經銷或批發給其他商家"
+side = "sell"
+deciders = ["業務負責人", "業務負責人 + 財務負責人", "執行長"]
+legal_role = "review"
+
+[[row]]
+decision_type = "nda.mutual_our_paper"
+label = "公司保密協議範本，一字未改"
+deciders = ["任一主管"]
+legal_role = "none"
+
+[[row]]
+decision_type = "nda.other"
+label = "對方的保密協議，或我方範本有修改"
+deciders = ["法務窗口"]
+legal_role = "review"
+
+[[row]]
+decision_type = "legal.respond"
+label = "個資當事人請求、平台侵權檢舉、主管機關一般詢問"
+deciders = ["個資負責人或電商負責人"]
+legal_role = "review"
+
+[[row]]
+decision_type = "advice.engage_external"
+label = "委任外部律師或會計師意見"
+side = "advice"
+deciders = ["法務窗口", "執行長"]
+legal_role = "none"
+
+[[risk_accept]]
+tier = "X0"
+who = "該合約的核准人"
+record = false
+
+[[risk_accept]]
+tier = "X1"
+who = "部門負責人 + 法務窗口"
+record = true
+
+[[risk_accept]]
+tier = "X2"
+who = "執行長 + 法務窗口"
+record = true
+
+[[risk_accept]]
+tier = "X3"
+who = "執行長 + 董事會 + 外部律師"
+record = true

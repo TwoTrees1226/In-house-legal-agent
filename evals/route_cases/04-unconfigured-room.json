@@ -1,0 +1,1 @@
+{"room": "../../skills/setup/assets/room/en", "findings": {"contract_type": "nda", "value": 0}, "expect": {"colour": "RED", "set_by": "T0", "kind": "not_set_up", "level": "decide_with_facts", "deciders": ["decider"]}}

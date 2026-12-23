@@ -1,0 +1,1 @@
+{"room": "room", "findings": {"contract_type": "supply", "value": 5000000, "material_dimensions": ["term"], "positions": {"term": "approved"}}, "expect": {"colour": "GREEN", "deciders": ["CEO + Board"]}}

@@ -1,0 +1,54 @@
+schema = "legal-room/escalation@0.2"
+source = "manufacturing-tw@0.1.0"
+
+[triggers]
+litigation_or_threat = true
+regulator_or_authority_contact = true
+employment_termination_or_dispute = true
+criminal_exposure = true
+ip_assignment_out = true
+personal_data_breach = true
+personal_liability = true
+regulated_activity = true
+statutory_deadline = true
+foreign_law_without_note = true
+counterparty_lawyer_on_reserved_point = true
+could_not_evaluate = true
+first_position_on_reserved_point = true
+reserved_fallback_rejected = true
+exposure_unbounded = true
+foreign_governing_law = true
+shareholder_or_board_resolution = true
+financing_or_ma_document = true
+product_injury_or_recall = true
+workplace_or_environmental_incident = true
+export_control_hit = true
+amount_above = 0
+check_with_legal_above = 0
+
+[routes]
+default = "lawyer"
+fallback = "lawyer"
+litigation_or_threat = "lawyer"
+regulator_or_authority_contact = "lawyer"
+employment_termination_or_dispute = "lawyer"
+criminal_exposure = "lawyer"
+ip_assignment_out = "lawyer"
+personal_data_breach = "lawyer"
+personal_liability = "lawyer"
+regulated_activity = "legal"
+statutory_deadline = "legal"
+foreign_law_without_note = "legal"
+counterparty_lawyer_on_reserved_point = "legal"
+could_not_evaluate = "legal"
+first_position_on_reserved_point = "advise"
+reserved_fallback_rejected = "legal"
+exposure_unbounded = "legal"
+foreign_governing_law = "legal"
+shareholder_or_board_resolution = "lawyer"
+financing_or_ma_document = "lawyer"
+product_injury_or_recall = "lawyer"
+workplace_or_environmental_incident = "lawyer"
+export_control_hit = "lawyer"
+amount_above = "lawyer"
+check_with_legal_above = "legal"

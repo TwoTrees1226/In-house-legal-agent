@@ -1,0 +1,11 @@
+{
+  "name": "legal-room",
+  "version": "0.3.1",
+  "description": "Legal governance for teams with no lawyer: who may decide, what must never be decided alone, contract review as a conversation, and a memory of what was agreed. Traditional Chinese and English.",
+  "skills": "./skills",
+  "author": {
+    "name": "HY Wei",
+    "url": "https://hywei.io"
+  },
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "legal-room",
+  "owner": {
+    "name": "HY Wei",
+    "url": "https://hywei.io"
+  },
+  "plugins": [
+    {
+      "name": "legal-room",
+      "source": "./plugin",
+      "description": "Legal governance for teams with no lawyer. Traditional Chinese and English."
+    }
+  ]
+}

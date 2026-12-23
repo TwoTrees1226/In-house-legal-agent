@@ -1,0 +1,23 @@
+schema = "legal-room/authority@0.1"
+status = "configured"
+currency = "TWD"
+
+[thresholds.sell]
+bands = [500000, 3000000]
+
+[thresholds.buy]
+bands = [200000, 1000000]
+
+[[row]]
+decision_type = "sell.customer_paper"
+side = "sell"
+deciders = ["Head of Sales + Legal Point Person", "CEO + Legal Point Person", "CEO + Legal Point Person"]
+
+[[row]]
+decision_type = "buy.saas"
+side = "buy"
+deciders = ["Department Head", "Department Head + Finance", "CEO + Finance"]
+
+[[row]]
+decision_type = "nda.mutual_our_paper"
+deciders = ["Any manager"]

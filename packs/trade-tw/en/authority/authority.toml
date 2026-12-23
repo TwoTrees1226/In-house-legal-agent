@@ -1,0 +1,152 @@
+schema = "legal-room/authority@0.1"
+status = "unconfigured"
+currency = "TWD"
+source = "trade-tw@0.1.0"
+state = "template"
+
+[legal_point_person]
+role = ""
+legally_qualified = false
+
+[thresholds.sell]
+bands = [0, 0]
+
+[thresholds.buy]
+bands = [0, 0]
+
+[thresholds.credit]
+bands = [0, 0]
+
+[thresholds.claims]
+bands = [0, 0]
+
+[thresholds.advice]
+bands = [0]
+
+[[row]]
+decision_type = "sell.export.our_terms"
+label = "Our quotation, sales confirmation or proforma invoice, with our General Terms of Sale, not a word changed"
+side = "sell"
+deciders = ["Sales Manager", "Sales Manager + Finance Manager", "General Manager"]
+legal_role = "none"
+
+[[row]]
+decision_type = "sell.export.negotiated"
+label = "The buyer's purchase order terms or a framework agreement, or our terms modified"
+side = "sell"
+deciders = ["Sales Manager + Legal Point Person", "General Manager + Legal Point Person", "General Manager + Legal Point Person"]
+legal_role = "consent"
+
+[[row]]
+decision_type = "sell.domestic"
+label = "Sales to domestic business customers"
+side = "sell"
+deciders = ["Sales Manager", "Sales Manager + Finance Manager", "General Manager"]
+legal_role = ["none", "review", "review"]
+
+[[row]]
+decision_type = "sell.channel.appoint"
+label = "Appointing an overseas distributor, agent or commission agent"
+side = "sell"
+deciders = ["General Manager + Legal Point Person", "General Manager + Legal Point Person", "General Manager + Legal Point Person"]
+legal_role = "consent"
+
+[[row]]
+decision_type = "buy.purchase.our_terms"
+label = "Our purchase order with our general purchasing terms, not a word changed"
+side = "buy"
+deciders = ["Purchasing Manager", "Purchasing Manager + Finance Manager", "General Manager"]
+legal_role = "none"
+
+[[row]]
+decision_type = "buy.purchase.negotiated"
+label = "The supplier's terms of sale, or our purchasing terms modified"
+side = "buy"
+deciders = ["Purchasing Manager + Legal Point Person", "General Manager + Legal Point Person", "General Manager + Legal Point Person"]
+legal_role = "review"
+
+[[row]]
+decision_type = "buy.oem_quality"
+label = "OEM or ODM manufacturing, quality agreements, tooling"
+side = "buy"
+deciders = ["Purchasing Manager + Quality Assurance Manager", "General Manager + Quality Assurance Manager", "General Manager + Quality Assurance Manager + Legal Point Person"]
+legal_role = "review"
+
+[[row]]
+decision_type = "buy.channel.take"
+label = "Obtaining distribution or agency rights in Taiwan for a foreign brand"
+side = "buy"
+deciders = ["General Manager + Legal Point Person", "General Manager + Legal Point Person", "General Manager + Legal Point Person"]
+legal_role = "consent"
+
+[[row]]
+decision_type = "buy.logistics"
+label = "Freight forwarding, customs brokerage, warehousing, cargo insurance"
+side = "buy"
+deciders = ["Shipping Manager", "Shipping Manager + Finance Manager", "General Manager"]
+legal_role = ["none", "none", "review"]
+
+[[row]]
+decision_type = "credit.open_account"
+label = "Granting customers credit limits: open account, documents against acceptance, documents against payment"
+side = "credit"
+deciders = ["Sales Manager + Finance Manager", "Finance Manager + General Manager", "General Manager"]
+legal_role = "none"
+
+[[row]]
+decision_type = "finance.lc"
+label = "Confirming letter of credit terms, requesting amendments, accepting document discrepancies"
+deciders = ["Finance Manager"]
+legal_role = "review"
+
+[[row]]
+decision_type = "claims.settle"
+label = "Concessions or settlements on quality, shortage or delay claims"
+side = "claims"
+deciders = ["Sales Manager", "Sales Manager + General Manager", "General Manager + Legal Point Person"]
+legal_role = ["none", "review", "consent"]
+
+[[row]]
+decision_type = "compliance.screening"
+label = "Export control and sanctions screening determinations"
+deciders = ["Export Screening Officer"]
+legal_role = "review"
+
+[[row]]
+decision_type = "nda.mutual_our_paper"
+label = "Our confidentiality and non-circumvention template, not a word changed"
+deciders = ["Any manager"]
+legal_role = "none"
+
+[[row]]
+decision_type = "nda.other"
+label = "The other side's NDA, or our template modified"
+deciders = ["Legal Point Person"]
+legal_role = "review"
+
+[[row]]
+decision_type = "advice.engage_external"
+label = "Engaging outside counsel, a surveyor or an inspection body for an opinion"
+side = "advice"
+deciders = ["Legal Point Person", "General Manager"]
+legal_role = "none"
+
+[[risk_accept]]
+tier = "X0"
+who = "The approver for that contract"
+record = false
+
+[[risk_accept]]
+tier = "X1"
+who = "Sales Manager or Purchasing Manager + Legal Point Person"
+record = true
+
+[[risk_accept]]
+tier = "X2"
+who = "General Manager + Legal Point Person"
+record = true
+
+[[risk_accept]]
+tier = "X3"
+who = "General Manager + board of directors + outside counsel"
+record = true

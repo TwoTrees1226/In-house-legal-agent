@@ -1,0 +1,24 @@
+{"prompt": "Can I sign this NDA the customer sent?", "expect": "triage"}
+{"prompt": "這份 NDA 我可以直接簽嗎？", "expect": "triage"}
+{"prompt": "客戶傳來他們的採購合約，誰要簽？", "expect": "triage"}
+{"prompt": "is this MSA 可以簽嗎", "expect": "triage"}
+{"prompt": "Mark up their liability clause and send me a redline", "expect": "review"}
+{"prompt": "幫我把這份合約改成追蹤修訂版", "expect": "review"}
+{"prompt": "對方不接受我們的責任上限，要怎麼談？", "expect": "review"}
+{"prompt": "The contract is final, who needs to approve before we stamp it?", "expect": "approve"}
+{"prompt": "要蓋大小章了，用印要誰核准？", "expect": "approve"}
+{"prompt": "What contracts renew in the next three months?", "expect": "obligations"}
+{"prompt": "下個月有哪些合約到期要通知？", "expect": "obligations"}
+{"prompt": "幫我把這份已簽的合約義務整理進清冊", "expect": "obligations"}
+{"prompt": "Write us a policy on using AI tools with customer data", "expect": "policies"}
+{"prompt": "員工可以收客戶送的禮嗎？我們的規定是什麼？", "expect": "policies"}
+{"prompt": "We received a lawyer's letter demanding payment", "expect": "requests"}
+{"prompt": "收到存證信函，要怎麼處理？", "expect": "requests"}
+{"prompt": "客戶要我們填資安問卷", "expect": "requests"}
+{"prompt": "有使用者要求刪除他的個資", "expect": "requests"}
+{"prompt": "Set up the legal room for our company", "expect": "setup"}
+{"prompt": "我們沒有法務，先幫我設定誰可以簽什麼", "expect": "setup"}
+{"prompt": "Translate this contract into English", "expect": null}
+{"prompt": "幫我寫一封給客戶的新年賀卡", "expect": null}
+{"prompt": "What does force majeure mean?", "expect": null}
+{"prompt": "幫我算這個月的業績", "expect": null}

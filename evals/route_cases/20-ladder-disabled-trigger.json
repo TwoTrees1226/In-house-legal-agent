@@ -1,0 +1,1 @@
+{"room": "room-r4-off", "findings": {"contract_type": "saas", "value": 1000, "material_dimensions": [], "positions": {}, "escalation_triggers": ["not_a_trigger"]}, "expect": {"colour": "GREEN"}}

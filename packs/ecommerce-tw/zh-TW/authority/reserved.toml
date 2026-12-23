@@ -1,0 +1,50 @@
+schema = "legal-room/reserved@0.1"
+status = "ships_uncalibrated"
+source = "ecommerce-tw@0.1.0"
+decider = "執行長 + 法務窗口"
+
+[R1]
+label = "超出公司本身的責任：無上限賠償、保證、擔保、借貸、平台或金流的大額保留款"
+enabled = true
+guarantee_above = 0
+articles_allow_guarantees = ""
+reserve_holdback_max_pct = 0
+liquidated_damages_max_pct_of_contract = 0
+
+[R2]
+label = "移轉或綁住品牌與資料：商標或設計讓與、獨家授權、把會員資料提供給第三方、跨境傳輸、購買名單"
+enabled = true
+assessed_transfer_regions = []
+
+[R3]
+label = "拿走退路：獨家上架或獨家供貨、最低進貨量、最低價保證、長期自動續約、對方可單方修改的條款"
+enabled = true
+max_auto_renew_years = 1
+supplier_min_commitment_above = 0
+restrictive_max_months = 12
+platform_terms_carve_out = true
+
+[R4]
+label = "準據法或管轄不在台灣；制裁或出口管制"
+enabled = true
+click_through_carve_out = true
+carve_out_max_value = 0
+
+[R5]
+label = "管制品類或受管制的對方：食品宣稱、化粧品、保健品、醫療器材、酒、藥品、需許可的商品；政府或金融機構"
+enabled = true
+categories_sold = []
+
+[R6]
+label = "重要面向沒有已核准的立場"
+enabled = true
+
+[S1]
+label = "一次決定、上千位消費者承受：改購物條款與退貨規則、取消已成立訂單、訂閱自動續約、禮券、儲值、點數、長天期預購"
+enabled = true
+order_cancel_count_above = 0
+preorder_max_days = 0
+
+[S2]
+label = "行銷宣稱與代言：功效或醫療宣稱、比較廣告、未揭露的業配、條件不清的贈獎、多層次分潤"
+enabled = true

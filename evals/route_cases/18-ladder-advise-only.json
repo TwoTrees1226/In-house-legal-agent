@@ -1,0 +1,1 @@
+{"room": "room-ladder", "findings": {"contract_type": "saas", "value": 1000, "material_dimensions": [], "positions": {}, "escalation_triggers": ["first_position_on_reserved_point"]}, "expect": {"colour": "GREEN", "level": "decide_yourself"}}

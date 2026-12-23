@@ -1,0 +1,145 @@
+schema = "legal-room/authority@0.1"
+status = "unconfigured"
+currency = "TWD"
+source = "manufacturing-tw@0.1.0"
+state = "template"
+
+[legal_point_person]
+role = ""
+legally_qualified = false
+
+[thresholds.sell]
+bands = [0, 0]
+
+[thresholds.buy]
+bands = [0, 0]
+
+[thresholds.advice]
+bands = [0]
+
+[[row]]
+decision_type = "sell.po.our_terms"
+label = "Customer accepts our quotation and terms of sale by purchase order, with no added conditions"
+side = "sell"
+deciders = ["Head of Sales", "Head of Sales + Head of Production Control", "General Manager"]
+legal_role = "none"
+
+[[row]]
+decision_type = "sell.customer_terms"
+label = "Terms on the back of the customer's purchase order, general purchasing conditions, supplier agreements, framework supply agreements"
+side = "sell"
+deciders = ["Head of Sales + Legal Point Person", "General Manager + Legal Point Person", "General Manager + Legal Point Person"]
+legal_role = "consent"
+
+[[row]]
+decision_type = "sell.oem_odm"
+label = "OEM / ODM contract manufacturing agreements, including development, tooling and product liability for brand customers"
+side = "sell"
+deciders = ["General Manager + Legal Point Person", "General Manager + Legal Point Person", "General Manager + Legal Point Person"]
+legal_role = "consent"
+
+[[row]]
+decision_type = "sell.quality_agreement"
+label = "Quality agreements, warranty terms, sharing of recall and batch defect costs, supplier manuals"
+side = "sell"
+deciders = ["Head of Quality Assurance + Legal Point Person", "General Manager + Head of Quality Assurance", "General Manager + Head of Quality Assurance + Legal Point Person"]
+legal_role = "review"
+
+[[row]]
+decision_type = "sell.sample_dev"
+label = "Sampling, trial production, development fees, loan of samples"
+side = "sell"
+deciders = ["Head of Sales + Head of R&D", "General Manager", "General Manager"]
+legal_role = "review"
+
+[[row]]
+decision_type = "buy.materials.po"
+label = "Buying raw materials and components on our purchase order, one-off or occasional"
+side = "buy"
+deciders = ["Head of Purchasing", "Head of Purchasing + Finance", "General Manager + Finance"]
+legal_role = "none"
+
+[[row]]
+decision_type = "buy.materials.framework"
+label = "Annual contracts, long-term contracts or minimum purchase volumes for raw materials or components, or using the supplier's terms"
+side = "buy"
+deciders = ["Head of Purchasing + Legal Point Person", "General Manager + Head of Purchasing", "General Manager + Finance + Legal Point Person"]
+legal_role = "review"
+
+[[row]]
+decision_type = "buy.outsourced_processing"
+label = "Outsourced processing, outsourced production steps, contract manufacturers"
+side = "buy"
+deciders = ["Head of Production Control + Head of Quality Assurance", "General Manager + Head of Production Control", "General Manager + Finance + Legal Point Person"]
+legal_role = "review"
+
+[[row]]
+decision_type = "buy.equipment"
+label = "Purchase, installation, trial runs and acceptance of equipment, tooling and production lines"
+side = "buy"
+deciders = ["Plant Manager", "Plant Manager + Finance", "General Manager + Finance + Legal Point Person"]
+legal_role = "review"
+
+[[row]]
+decision_type = "buy.onsite_work"
+label = "Equipment repair and maintenance, construction in the plant, and other contracted work on our premises"
+side = "buy"
+deciders = ["Plant Manager + Safety Officer", "Plant Manager + Finance + Safety Officer", "General Manager + Safety Officer"]
+legal_role = "review"
+
+[[row]]
+decision_type = "buy.waste"
+label = "Entrusted removal, treatment and reuse of industrial waste"
+deciders = ["Plant Manager + Environmental Officer"]
+legal_role = "review"
+
+[[row]]
+decision_type = "tooling.custody"
+label = "Our moulds and jigs held by others, or others' held by us: ownership, custody, return"
+deciders = ["Head of Production Control + Legal Point Person"]
+legal_role = "review"
+
+[[row]]
+decision_type = "nda.mutual_our_paper"
+label = "Our NDA template, not one word changed"
+deciders = ["Any manager"]
+legal_role = "none"
+
+[[row]]
+decision_type = "nda.other"
+label = "The other side's NDA, or our template with changes"
+deciders = ["Legal Point Person"]
+legal_role = "review"
+
+[[row]]
+decision_type = "legal.respond"
+label = "Customer audits, supplier questionnaires, compliance declarations on RoHS / REACH / conflict minerals / carbon emissions"
+deciders = ["Head of Quality Assurance or Head of EHS"]
+legal_role = "review"
+
+[[row]]
+decision_type = "advice.engage_external"
+label = "Engaging outside counsel, accountants or professional engineers for an opinion"
+side = "advice"
+deciders = ["Legal Point Person", "General Manager"]
+legal_role = "none"
+
+[[risk_accept]]
+tier = "X0"
+who = "The approver for that contract"
+record = false
+
+[[risk_accept]]
+tier = "X1"
+who = "Head of Sales or Head of Purchasing + Legal Point Person"
+record = true
+
+[[risk_accept]]
+tier = "X2"
+who = "General Manager + Legal Point Person"
+record = true
+
+[[risk_accept]]
+tier = "X3"
+who = "General Manager + Board + outside counsel"
+record = true

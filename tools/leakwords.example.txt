@@ -1,0 +1,19 @@
+# One extended-regex pattern per line. Matching is case-insensitive.
+# Copy to leakwords.txt and replace with your own. leakwords.txt is gitignored.
+#
+# Include, at minimum:
+#   - every client and counterparty name you have worked on
+#   - matter codes and internal project names
+#   - your own firm/company names and product names, in every spelling
+#   - personal names of colleagues and signatories
+#   - the titles of any confidential internal document
+#
+# One expected false positive: your own name belongs in LICENSE and in
+# .claude-plugin/plugin.json, so if you list it here those two files will show
+# as hits every run. That is the check working. Confirm they are the only two,
+# and that the name appears nowhere else, then move on.
+#
+acme.?corp
+project.?northwind
+contoso.?pricing.?memo
+highly.?confidential

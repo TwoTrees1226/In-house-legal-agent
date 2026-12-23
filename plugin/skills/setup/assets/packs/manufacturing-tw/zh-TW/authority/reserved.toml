@@ -1,0 +1,54 @@
+schema = "legal-room/reserved@0.1"
+status = "ships_uncalibrated"
+source = "manufacturing-tw@0.1.0"
+decider = "總經理 + 法務窗口"
+
+[R1]
+label = "超出公司本身的責任：無上限或被掏空的上限、保證、擔保、借貸、過高的違約金"
+enabled = true
+guarantee_above = 0
+articles_allow_guarantees = ""
+liquidated_damages_max_pct_of_order_value = 0
+
+[R2]
+label = "移轉或負擔智財與技術：製程 know-how、圖面、配方、改良成果、專屬授權、模具所有權"
+enabled = true
+
+[R3]
+label = "拿走公司的退路：獨家、競業、最低採購或供貨承諾、年降、長期自動續約、對方可單方修改的文件"
+enabled = true
+max_auto_renew_years = 1
+buyer_min_commitment_above = 0
+buyer_min_commitment_max_months = 12
+restrictive_max_months = 12
+annual_price_down_max_pct = 0
+
+[R4]
+label = "準據法或爭議地不在台灣；制裁或出口管制"
+enabled = true
+click_through_carve_out = true
+carve_out_max_value = 0
+
+[R5]
+label = "對方是主管機關或受監理產業：政府、國防、醫療器材、車用、食品接觸"
+enabled = true
+
+[R6]
+label = "重要維度沒有已核准的 playbook 立場"
+enabled = true
+
+[S1]
+label = "交期與停線的連鎖風險：違約金或停線費超過上限、交期沒有上游確認、預測量的呆料由我方全吸收"
+enabled = true
+delay_ld_daily_max_permille = 0
+delay_ld_cap_pct = 0
+line_stop_charges = true
+lead_time_buffer_days = 0
+forecast_liability_months = 0
+
+[S2]
+label = "法律直接加在工廠身上的責任：合規聲明、沒有的認證、廠內承攬作業、廢棄物委託、消費品產品責任"
+enabled = true
+onsite_high_risk_work = true
+waste_entrustment = true
+consumer_product_as_manufacturer = true

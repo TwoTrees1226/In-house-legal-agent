@@ -1,0 +1,15 @@
+schema = "legal-room/chops@0.1"
+
+[[chop]]
+id = "company_seal"
+label = "Company seal"
+custodian = ""
+approver = ""
+log_required = true
+
+[[chop]]
+id = "representative_seal"
+label = "Representative's seal"
+custodian = ""
+approver = ""
+log_required = true

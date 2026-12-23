@@ -1,0 +1,54 @@
+schema = "legal-room/reserved@0.1"
+status = "ships_uncalibrated"
+source = "manufacturing-tw@0.1.0"
+decider = "General Manager + Legal Point Person"
+
+[R1]
+label = "Liability beyond the company: uncapped or hollowed-out caps, guarantees, security, lending, excessive liquidated damages"
+enabled = true
+guarantee_above = 0
+articles_allow_guarantees = ""
+liquidated_damages_max_pct_of_order_value = 0
+
+[R2]
+label = "Transferring or encumbering IP and technology: process know-how, drawings, formulas, improvements, exclusive licences, tooling ownership"
+enabled = true
+
+[R3]
+label = "Taking away the company's exits: exclusivity, non-compete, minimum purchase or supply commitments, annual price down, long auto-renewal, documents the other side can change on its own"
+enabled = true
+max_auto_renew_years = 1
+buyer_min_commitment_above = 0
+buyer_min_commitment_max_months = 12
+restrictive_max_months = 12
+annual_price_down_max_pct = 0
+
+[R4]
+label = "Governing law or place of disputes outside Taiwan; sanctions or export controls"
+enabled = true
+click_through_carve_out = true
+carve_out_max_value = 0
+
+[R5]
+label = "The other side is a regulator or in a regulated industry: government, defence, medical devices, automotive, food contact"
+enabled = true
+
+[R6]
+label = "No approved playbook position on an important dimension"
+enabled = true
+
+[S1]
+label = "Cascade risk of delivery dates and line stoppages: liquidated damages or line-stop charges above the cap, delivery dates not confirmed upstream, all forecast dead stock absorbed by us"
+enabled = true
+delay_ld_daily_max_permille = 0
+delay_ld_cap_pct = 0
+line_stop_charges = true
+lead_time_buffer_days = 0
+forecast_liability_months = 0
+
+[S2]
+label = "Duties the law places directly on the factory: compliance declarations, certifications we do not hold, contracted work on our premises, entrusted waste disposal, product liability for consumer goods"
+enabled = true
+onsite_high_risk_work = true
+waste_entrustment = true
+consumer_product_as_manufacturer = true

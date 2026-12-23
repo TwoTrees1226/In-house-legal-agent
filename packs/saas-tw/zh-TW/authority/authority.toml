@@ -1,0 +1,132 @@
+schema = "legal-room/authority@0.1"
+status = "unconfigured"
+currency = "TWD"
+source = "saas-tw@0.1.0"
+state = "template"
+
+[legal_point_person]
+role = ""
+legally_qualified = false
+
+[thresholds.sell]
+bands = [0, 0]
+
+[thresholds.buy]
+bands = [0, 0]
+
+[thresholds.advice]
+bands = [0]
+
+[[row]]
+decision_type = "sell.subscription.standard"
+label = "用我方訂閱條款，一字未改"
+side = "sell"
+deciders = ["業務主管", "業務主管＋財務", "CEO"]
+legal_role = "none"
+
+[[row]]
+decision_type = "sell.subscription.negotiated"
+label = "用我方條款，但有修改"
+side = "sell"
+deciders = ["業務主管＋法務窗口", "CEO＋法務窗口", "CEO＋法務窗口"]
+legal_role = "review"
+
+[[row]]
+decision_type = "sell.customer_paper"
+label = "用客戶的合約或採購條款"
+side = "sell"
+deciders = ["業務主管＋法務窗口", "CEO＋法務窗口", "CEO＋法務窗口"]
+legal_role = "consent"
+
+[[row]]
+decision_type = "sell.pilot"
+label = "試用、POC、概念驗證"
+side = "sell"
+deciders = ["業務主管", "CEO", "CEO"]
+legal_role = "review"
+
+[[row]]
+decision_type = "sell.custom_dev"
+label = "含客製開發、導入專案、SOW"
+side = "sell"
+deciders = ["業務主管＋技術主管", "CEO＋技術主管", "CEO＋技術主管＋法務窗口"]
+legal_role = "review"
+
+[[row]]
+decision_type = "sell.dpa"
+label = "客戶要求的個資委託處理約定"
+side = "sell"
+deciders = ["個資負責人", "個資負責人＋法務窗口", "個資負責人＋法務窗口"]
+legal_role = "review"
+
+[[row]]
+decision_type = "buy.saas"
+label = "採購 SaaS 工具、軟體授權"
+side = "buy"
+deciders = ["部門主管", "部門主管＋財務", "CEO＋財務"]
+legal_role = ["none", "none", "review"]
+
+[[row]]
+decision_type = "buy.cloud_infra"
+label = "雲端基礎設施、資料中心、CDN"
+side = "buy"
+deciders = ["技術主管", "技術主管＋財務", "CEO＋技術主管＋財務"]
+legal_role = "review"
+
+[[row]]
+decision_type = "buy.contractor"
+label = "外包開發、自由工作者、顧問"
+side = "buy"
+deciders = ["部門主管", "部門主管＋財務", "CEO"]
+legal_role = "review"
+
+[[row]]
+decision_type = "nda.mutual_our_paper"
+label = "我方 NDA 範本，一字未改"
+deciders = ["任一主管"]
+legal_role = "none"
+
+[[row]]
+decision_type = "nda.other"
+label = "對方的 NDA，或改過的我方 NDA"
+deciders = ["法務窗口"]
+legal_role = "review"
+
+[[row]]
+decision_type = "marketing.publicity"
+label = "使用客戶商標、案例、新聞稿"
+deciders = ["行銷主管"]
+legal_role = "none"
+
+[[row]]
+decision_type = "legal.respond"
+label = "回覆資安問卷、廠商盡職調查問卷、個資當事人請求"
+deciders = ["個資負責人或技術主管"]
+legal_role = "review"
+
+[[row]]
+decision_type = "advice.engage_external"
+label = "委任外部律師、會計師意見"
+side = "advice"
+deciders = ["法務窗口", "CEO"]
+legal_role = "none"
+
+[[risk_accept]]
+tier = "X0"
+who = "該合約的核准人"
+record = false
+
+[[risk_accept]]
+tier = "X1"
+who = "業務主管或部門主管＋法務窗口"
+record = true
+
+[[risk_accept]]
+tier = "X2"
+who = "CEO＋法務窗口"
+record = true
+
+[[risk_accept]]
+tier = "X3"
+who = "CEO＋董事會＋外部律師"
+record = true

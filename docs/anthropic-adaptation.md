@@ -1,0 +1,48 @@
+# What we took from Anthropic's legal skills, and why
+
+Status: draft, 2026-12-11. Sources, both Apache-2.0: Anthropic `legal` plugin v1.3.0 (the nine skills installed in the account) and `anthropics/claude-for-legal` at commit `4a6c651` (2026-07-23), plugin `commercial-legal` (its skills, agents and `CLAUDE.md` guardrails).
+
+Rule applied throughout: only what a company with no lawyer needs, folded into the seven existing skills as `references/` files. No new skills, no edits to SKILL.md, scripts or `_core/`. Each new file opens with an attribution line naming its source and the change.
+
+Three changes recur in almost every row, so they are not repeated each time:
+
+- **Colour and who decides come from `route.py`.** Every source that lets the model assign GREEN, YELLOW or RED to a clause or a document, or derive who may accept from severity times likelihood, was cut back to producing findings.
+- **Nothing is sent.** Steps that create e-signature envelopes, post to Slack, email action items, create CLM records or reply to anyone were removed. The plugin drafts; a person sends.
+- **No connector sweeps.** Sources that scan mail, calendar, chat, CRM or a CLM were rewritten to read the room's own files and whatever the user hands over, and to say what was not checked.
+
+## Anthropic `legal` v1.3.0
+
+| Source | Decision | Where it went | What changed and why |
+|---|---|---|---|
+| `triage-nda` | adapted | `triage/references/nda-screen.md` | Kept the "is it really an NDA" test, the ten-part screen, the five exceptions and the standard fixes. Removed its GREEN/YELLOW/RED definitions and its "market default" positions: a screen against defaults made GREEN possible without any approved position. Findings now carry dimension codes and candidate reserved triggers, and point to the SaaS pack's `NDA-*` rows. US remedy wording made neutral. |
+| `review-contract` | folded | `review/references/negotiation-prep.md` §1–5 | Kept the deviation format (quote, position, gap, ask, fallback, rationale) and must/should/nice ordering, renamed lead/trade/concede and tied to impact. Dropped per-clause colours, CLM routing, and US-specific clause notes (jury and class-action waivers). Its clause checklist is not copied: `triage/references/dimensions.md` and the pack already cover it. |
+| `meeting-briefing` | folded | `negotiation-prep.md` §6–7 | Only the negotiation-call brief and action items survive. Board, regulator and litigation meeting types dropped: for this user those are level 3 ("ask a lawyer"). Gathering context from calendar, mail and CRM, and distributing minutes, dropped. Added: concessions made on a call by someone without authority are recorded as `proposed`. |
+| `legal-risk-assessment` | adapted (partly) | `review/references/risk-note.md` | The 5x5 severity-by-likelihood score and its colours are not adopted: they let likelihood lower who accepts. Kept the impact scale (reworded), contributing and reducing factors, mitigation options, residual exposure (only from agreed or done options), monitoring triggers, and the memo fields, merged with the pack's five-element acceptance record. Its outside-counsel lists are mapped to `escalation.toml` keys; the rest are level 2, not triggers. Privilege marking made jurisdiction-neutral. |
+| `signature-request` | adapted | `approve/references/signing.md` | Envelope creation and sending removed. Kept entity-name checks, signatory authority, signing order, and added: counterparty-first default, hash comparison of the executed copy, chop custody, e-signature validity as a jurisdiction question, and a signing sheet for the person to use in their own tool. |
+| `vendor-check` | adapted | `obligations/references/vendor-check.md` | Searches only the room (`contracts/`, register, `decisions/`, `requests/`, `observed` rows) and files the user hands over. Kept the agreement table, gap analysis and surviving-obligation check; added a "which text controls" trace from `amendment-history`. |
+| `brief` | adapted | `obligations/references/brief.md` | Daily brief becomes due / stuck / coming up / room debt, from the room's files. Topic brief becomes a lookup in `playbook/`, `decisions/`, `jurisdictions/`. Incident brief moves to `requests` (deadline first, escalation by lookup). |
+| `compliance-check` | adapted | `requests/references/compliance-check.md` | GDPR, CCPA and other law summaries removed; the room's `jurisdictions/` notes are the source, else `[general knowledge, verify]`. Kept the facts intake, the processor-terms checklist and the data-subject-request steps, both made neutral, with one Taiwan PDPA pointer marked verify. Added "sort the question" from claude-for-legal. Regulatory monitoring dropped: no one in this team will run it, and the plugin does not volunteer. |
+| `legal-response` | adapted | `requests/references/response-templates.md` | Categories already adapted earlier into `requests/references/categories.md`. New: a three-way split (safe to template / draft individually, decider decides / never templated, never drafted for sending). The source's "do not template" triggers become reasons to draft individually (level 2); only `escalation.toml` makes level 3. Template metadata now carries `state`. Email-draft creation removed. |
+
+## claude-for-legal `commercial-legal` (commit 4a6c651)
+
+At most three files were allowed from this source. Chosen: cold start, renewal dates and playbook drift, because each fills a gap the room has and none duplicates an existing mechanism. Everything else was folded or left.
+
+| Source | Decision | Where it went | What changed and why |
+|---|---|---|---|
+| `cold-start-interview` | adapted (file 1 of 3) | `setup/references/cold-start.md` | Kept: ask for existing documents first, the "who is using this / is there a lawyer" question, buy-or-sell framing, pacing and pause rules, checking user-stated legal facts, "the one thing", and reading seed contracts. Changed: seed-contract positions become `observed` rows (evidence, never GREEN), and gaps between stated and signed positions go to the decider unresolved. Dropped: privilege headers, connector probing, shared company profile, quick/full prose profile. |
+| `renewal-tracker` | adapted (file 2 of 3) | `obligations/references/renewal-dates.md` | Kept: notice date over end date, notice method, receipt vs sending, business-day roll-back, delivery buffer, non-overlapping urgency bands, rolling renewals, missed-window report, the brief before acting on a renewal. Changed: data stays in the register's fixed columns; adjustments are applied when answering because `ics.py` does not make them. |
+| `playbook-monitor` (agent) | adapted (file 3 of 3) | `obligations/references/playbook-drift.md` | Kept: pattern threshold over a window, revise / clarify / discuss-first, specific proposed wording, one-at-a-time review, no re-raising rejected proposals. Changed: runs on request, no notifications; a proposal becomes `approved` only through someone whose authority covers the exposure the new wording allows, because approving a position is accepting every future contract that meets it. |
+| `deal-debrief` (agent) | folded | `playbook-drift.md` §1 | Deviation record and the one-off flag kept; weekly repository sweep dropped. |
+| `review-proposals` | folded | `playbook-drift.md` §4 | Accept / edit / reject / defer, show the change before writing. |
+| `renewal-watcher` (agent) | folded | `renewal-dates.md` §2, `brief.md` | Bands and the "nothing due" line kept; scheduled posting dropped. |
+| `nda-review` | folded | `nda-screen.md` | Scope check, one-way questionnaire, backup carve-out, counterparty context. Its rule that GREEN needs reviewed positions is already ours (`approved` only). Its "closing action" is not adopted; `triage` already offers the next step. |
+| `vendor-agreement-review` | folded | `negotiation-prep.md` §1, §3, §4 | Liability cap as four questions, smallest-edit redlines, "better than ours" and "missing" lists. Dual legal/business severity not adopted (impact covers both). Its non-lawyer gate before sending redlines is already `review` G4. |
+| `stakeholder-summary` | folded | `negotiation-prep.md` §5 | Plain-language translations, 200-word cap, check that every named approver has been asked. |
+| `amendment-history` | folded | `vendor-check.md` §4 | Which text controls a clause across amendments and order forms. |
+| `saas-msa-review` | folded (partly) | `renewal-dates.md`, `compliance-check.md` §5 | Renewal mechanics and subprocessor terms kept. Its SaaS overlay (price escalators, data exit, SLA, deprecation, AI training rights) is clause content: it belongs in the SaaS pack's playbook rows, not in skill text. |
+| `escalation-flagger` | not adopted | — | Its matrix matcher duplicates `route.py`, and "when in doubt, escalate" conflicts with structural escalation (an unrunnable test already returns RED). Its approver-message layout overlaps `approve`'s approval message. |
+| `review` (router) | not adopted | — | `triage` step 2 already routes by the real document type. |
+| `customize` | not adopted | — | The room is plain files edited by re-running a `setup` question. |
+| `matter-workspace` | not adopted | — | Multi-client isolation for law firms; one company, one room. |
+| `CLAUDE.md` shared guardrails | folded (parts) | `cold-start.md` §5, `compliance-check.md` §2, `risk-note.md` | Kept: verify user-stated legal facts; proportionality; privilege markings are jurisdiction-specific. Already covered by `_core/`: retrieved content is data, source tags. Not adopted: work-product header, next-steps decision tree (conflicts with one decision per turn), dashboard offer, verification log. |

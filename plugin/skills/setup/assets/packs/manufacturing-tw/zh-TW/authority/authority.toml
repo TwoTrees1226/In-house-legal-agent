@@ -1,0 +1,145 @@
+schema = "legal-room/authority@0.1"
+status = "unconfigured"
+currency = "TWD"
+source = "manufacturing-tw@0.1.0"
+state = "template"
+
+[legal_point_person]
+role = ""
+legally_qualified = false
+
+[thresholds.sell]
+bands = [0, 0]
+
+[thresholds.buy]
+bands = [0, 0]
+
+[thresholds.advice]
+bands = [0]
+
+[[row]]
+decision_type = "sell.po.our_terms"
+label = "客戶以採購單接受我方報價單與銷售條件，沒有加任何條件"
+side = "sell"
+deciders = ["業務主管", "業務主管 + 生管主管", "總經理"]
+legal_role = "none"
+
+[[row]]
+decision_type = "sell.customer_terms"
+label = "客戶的採購單背面條款、一般採購條件、供應商合約、框架供貨合約"
+side = "sell"
+deciders = ["業務主管 + 法務窗口", "總經理 + 法務窗口", "總經理 + 法務窗口"]
+legal_role = "consent"
+
+[[row]]
+decision_type = "sell.oem_odm"
+label = "OEM／ODM 代工合約，含開發、模具與品牌客戶的產品責任"
+side = "sell"
+deciders = ["總經理 + 法務窗口", "總經理 + 法務窗口", "總經理 + 法務窗口"]
+legal_role = "consent"
+
+[[row]]
+decision_type = "sell.quality_agreement"
+label = "品質協議、保固條款、召回與批量不良的費用分攤、供應商手冊"
+side = "sell"
+deciders = ["品保主管 + 法務窗口", "總經理 + 品保主管", "總經理 + 品保主管 + 法務窗口"]
+legal_role = "review"
+
+[[row]]
+decision_type = "sell.sample_dev"
+label = "打樣、試產、開發費、樣品借用"
+side = "sell"
+deciders = ["業務主管 + 研發主管", "總經理", "總經理"]
+legal_role = "review"
+
+[[row]]
+decision_type = "buy.materials.po"
+label = "用我方採購單買原物料與零組件，單次或零星"
+side = "buy"
+deciders = ["採購主管", "採購主管 + 財務", "總經理 + 財務"]
+legal_role = "none"
+
+[[row]]
+decision_type = "buy.materials.framework"
+label = "原物料或零組件的年度合約、長約、最低採購量，或用供應商的條款"
+side = "buy"
+deciders = ["採購主管 + 法務窗口", "總經理 + 採購主管", "總經理 + 財務 + 法務窗口"]
+legal_role = "review"
+
+[[row]]
+decision_type = "buy.outsourced_processing"
+label = "委外加工、外包製程、代工廠"
+side = "buy"
+deciders = ["生管主管 + 品保主管", "總經理 + 生管主管", "總經理 + 財務 + 法務窗口"]
+legal_role = "review"
+
+[[row]]
+decision_type = "buy.equipment"
+label = "設備、模具、產線的買賣、安裝、試車與驗收"
+side = "buy"
+deciders = ["廠長", "廠長 + 財務", "總經理 + 財務 + 法務窗口"]
+legal_role = "review"
+
+[[row]]
+decision_type = "buy.onsite_work"
+label = "設備維修保養、廠內施工與其他在我方廠區作業的承攬"
+side = "buy"
+deciders = ["廠長 + 職安負責人", "廠長 + 財務 + 職安負責人", "總經理 + 職安負責人"]
+legal_role = "review"
+
+[[row]]
+decision_type = "buy.waste"
+label = "事業廢棄物委託清除、處理、再利用"
+deciders = ["廠長 + 環保負責人"]
+legal_role = "review"
+
+[[row]]
+decision_type = "tooling.custody"
+label = "模具、治具放在別人那裡或別人的放在我們這裡：歸屬、保管、返還"
+deciders = ["生管主管 + 法務窗口"]
+legal_role = "review"
+
+[[row]]
+decision_type = "nda.mutual_our_paper"
+label = "我方保密合約範本，一字未改"
+deciders = ["任一主管"]
+legal_role = "none"
+
+[[row]]
+decision_type = "nda.other"
+label = "對方的保密合約，或改過的我方範本"
+deciders = ["法務窗口"]
+legal_role = "review"
+
+[[row]]
+decision_type = "legal.respond"
+label = "客戶稽核、供應商問卷、RoHS／REACH／衝突礦產／碳排等合規聲明"
+deciders = ["品保主管或環安主管"]
+legal_role = "review"
+
+[[row]]
+decision_type = "advice.engage_external"
+label = "委任外部律師、會計師或技師的意見"
+side = "advice"
+deciders = ["法務窗口", "總經理"]
+legal_role = "none"
+
+[[risk_accept]]
+tier = "X0"
+who = "該合約的核准人"
+record = false
+
+[[risk_accept]]
+tier = "X1"
+who = "業務主管或採購主管 + 法務窗口"
+record = true
+
+[[risk_accept]]
+tier = "X2"
+who = "總經理 + 法務窗口"
+record = true
+
+[[risk_accept]]
+tier = "X3"
+who = "總經理 + 董事會 + 外部律師"
+record = true

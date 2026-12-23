@@ -1,0 +1,22 @@
+schema = "legal-room/authority@0.1"
+status = "unconfigured"
+currency = ""
+
+[[band]]
+id = "B1"
+max_value = 0
+decider = ""
+with = ""
+
+[[band]]
+id = "B2"
+max_value = 0
+decider = ""
+with = ""
+
+[[band]]
+id = "B3"
+max_value = -1
+decider = ""
+with = ""
+

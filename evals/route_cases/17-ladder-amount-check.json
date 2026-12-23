@@ -1,0 +1,1 @@
+{"room": "room-ladder", "findings": {"contract_type": "supply", "value": 3000000, "material_dimensions": [], "positions": {}}, "expect": {"colour": "RED", "set_by": "E", "level": "check_with_legal"}}

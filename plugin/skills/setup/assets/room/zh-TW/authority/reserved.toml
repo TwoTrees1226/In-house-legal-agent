@@ -1,0 +1,29 @@
+schema = "legal-room/reserved@0.1"
+status = "ships_uncalibrated"
+decider = ""
+
+[R1]
+label = "讓公司承擔公司以外的責任：保證、擔保、無上限或高上限的賠償"
+enabled = true
+indemnity_cap_threshold = 0
+
+[R2]
+label = "移轉或限制智慧財產或資料，包括個資跨境傳輸"
+enabled = true
+
+[R3]
+label = "拿走我們的退場權：無法退出的自動續約、獨家、競業禁止、最低採購量、長期約"
+enabled = true
+max_term_years = 3
+
+[R4]
+label = "把管轄法院或準據法移出本國；涉及制裁或出口管制"
+enabled = true
+
+[R5]
+label = "對方是主管機關、公部門，或履約需要特許執照"
+enabled = true
+
+[R6]
+label = "重要條款類型沒有任何已核准立場"
+enabled = true

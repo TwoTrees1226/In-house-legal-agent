@@ -1,0 +1,48 @@
+schema = "legal-room/reserved@0.1"
+status = "ships_uncalibrated"
+source = "trade-tw@0.1.0"
+decider = "General Manager + Legal Point Person"
+
+[R1]
+label = "Liability beyond the company itself: uncapped or hollowed-out caps, indirect losses, guarantees and security, high liquidated damages"
+enabled = true
+guarantee_above = 0
+articles_allow_guarantees = ""
+liquidated_damages_max_pct_of_order = 0
+consequential_loss_exclusion_required = true
+
+[R2]
+label = "Handing over intellectual property, brands, tooling and customer data"
+enabled = true
+
+[R3]
+label = "Taking away the company's way out: exclusivity, minimum purchases, long lock-ins, non-competes, agencies that can't be terminated"
+enabled = true
+exclusivity_max_months = 0
+min_purchase_commitment_above = 0
+max_auto_renew_years = 1
+restrictive_max_months = 12
+
+[R4]
+label = "Disputes ending up where nothing can be enforced: exclusive foreign court jurisdiction, unenforceable seats of arbitration"
+enabled = true
+approved_forums = []
+carve_out_max_value = 0
+
+[R5]
+label = "The other side is the government or a regulated party, or the goods need a permit"
+enabled = true
+
+[R6]
+label = "An important dimension has no approved playbook row"
+enabled = true
+
+[S1]
+label = "Export control, sanctions and end use"
+enabled = true
+end_use_statement_above = 0
+
+[S2]
+label = "Payment and credit exposure: credit over the limit, releasing documents before payment, changes to the receiving bank account"
+enabled = true
+bank_detail_change_callback_required = true

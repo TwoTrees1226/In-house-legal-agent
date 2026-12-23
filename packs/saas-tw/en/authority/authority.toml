@@ -1,0 +1,132 @@
+schema = "legal-room/authority@0.1"
+status = "unconfigured"
+currency = "TWD"
+source = "saas-tw@0.1.0"
+state = "template"
+
+[legal_point_person]
+role = ""
+legally_qualified = false
+
+[thresholds.sell]
+bands = [0, 0]
+
+[thresholds.buy]
+bands = [0, 0]
+
+[thresholds.advice]
+bands = [0]
+
+[[row]]
+decision_type = "sell.subscription.standard"
+label = "Our subscription terms, not one word changed"
+side = "sell"
+deciders = ["Head of Sales", "Head of Sales + Finance", "CEO"]
+legal_role = "none"
+
+[[row]]
+decision_type = "sell.subscription.negotiated"
+label = "Our terms, with changes"
+side = "sell"
+deciders = ["Head of Sales + Legal Point Person", "CEO + Legal Point Person", "CEO + Legal Point Person"]
+legal_role = "review"
+
+[[row]]
+decision_type = "sell.customer_paper"
+label = "The customer's contract or purchasing terms"
+side = "sell"
+deciders = ["Head of Sales + Legal Point Person", "CEO + Legal Point Person", "CEO + Legal Point Person"]
+legal_role = "consent"
+
+[[row]]
+decision_type = "sell.pilot"
+label = "Trial, POC, proof of concept"
+side = "sell"
+deciders = ["Head of Sales", "CEO", "CEO"]
+legal_role = "review"
+
+[[row]]
+decision_type = "sell.custom_dev"
+label = "Custom development, implementation project, SOW"
+side = "sell"
+deciders = ["Head of Sales + Head of Engineering", "CEO + Head of Engineering", "CEO + Head of Engineering + Legal Point Person"]
+legal_role = "review"
+
+[[row]]
+decision_type = "sell.dpa"
+label = "Personal data processing terms a customer asks for"
+side = "sell"
+deciders = ["Data Protection Lead", "Data Protection Lead + Legal Point Person", "Data Protection Lead + Legal Point Person"]
+legal_role = "review"
+
+[[row]]
+decision_type = "buy.saas"
+label = "Buying SaaS tools and software licences"
+side = "buy"
+deciders = ["Department Head", "Department Head + Finance", "CEO + Finance"]
+legal_role = ["none", "none", "review"]
+
+[[row]]
+decision_type = "buy.cloud_infra"
+label = "Cloud infrastructure, data centres, CDN"
+side = "buy"
+deciders = ["Head of Engineering", "Head of Engineering + Finance", "CEO + Head of Engineering + Finance"]
+legal_role = "review"
+
+[[row]]
+decision_type = "buy.contractor"
+label = "Outsourced development, freelancers, consultants"
+side = "buy"
+deciders = ["Department Head", "Department Head + Finance", "CEO"]
+legal_role = "review"
+
+[[row]]
+decision_type = "nda.mutual_our_paper"
+label = "Our NDA template, not one word changed"
+deciders = ["Any manager"]
+legal_role = "none"
+
+[[row]]
+decision_type = "nda.other"
+label = "The other side's NDA, or our NDA with changes"
+deciders = ["Legal Point Person"]
+legal_role = "review"
+
+[[row]]
+decision_type = "marketing.publicity"
+label = "Using a customer's trademark, case study, press release"
+deciders = ["Head of Marketing"]
+legal_role = "none"
+
+[[row]]
+decision_type = "legal.respond"
+label = "Security questionnaires, due diligence questionnaires, data subject requests"
+deciders = ["Data Protection Lead or Head of Engineering"]
+legal_role = "review"
+
+[[row]]
+decision_type = "advice.engage_external"
+label = "Engaging outside counsel or an accountant's opinion"
+side = "advice"
+deciders = ["Legal Point Person", "CEO"]
+legal_role = "none"
+
+[[risk_accept]]
+tier = "X0"
+who = "The approver for that contract"
+record = false
+
+[[risk_accept]]
+tier = "X1"
+who = "Head of Sales or Department Head + Legal Point Person"
+record = true
+
+[[risk_accept]]
+tier = "X2"
+who = "CEO + Legal Point Person"
+record = true
+
+[[risk_accept]]
+tier = "X3"
+who = "CEO + board + outside counsel"
+record = true

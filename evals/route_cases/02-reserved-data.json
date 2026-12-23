@@ -1,0 +1,1 @@
+{"room": "room", "findings": {"contract_type": "dpa", "value": 0, "reserved_triggers": ["R2"], "material_dimensions": [], "positions": {}}, "expect": {"colour": "RED", "set_by": "T1", "kind": "substantive", "level": "decide_with_facts", "deciders": ["CEO", "Head of Sales"]}}

@@ -1,0 +1,1 @@
+{"room": "room", "findings": {"contract_type": "order_form", "value": 120000, "material_dimensions": ["liability", "term"], "positions": {"liability": "approved", "term": "approved"}}, "expect": {"colour": "GREEN", "level": "decide_yourself", "deciders": ["Head of Sales"]}}

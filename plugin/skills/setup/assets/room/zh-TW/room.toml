@@ -1,0 +1,39 @@
+schema = "legal-room/room@0.2"
+mode = "light"
+language = "zh-TW"
+pack = ""
+
+[entity]
+legal_name = ""
+home_jurisdiction = ""
+posture = ""
+
+[decider]
+name = ""
+role = ""
+legally_qualified = false
+
+[outside_counsel]
+name = ""
+contact = ""
+budget_without_asking = 0
+currency = ""
+
+[legal_contact]
+name = ""
+role = ""
+contact = ""
+legally_qualified = false
+
+[reminders]
+method = ""
+lead_days = [14, 3, 0]
+weekly_day = ""
+review_authority_by = ""
+
+[storage]
+kind = ""
+path = ""
+folder_id = ""
+folder_url = ""
+synced_by = ""

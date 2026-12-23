@@ -1,0 +1,1 @@
+{"room": "room", "findings": {"contract_type": "msa", "value": 800000, "material_dimensions": ["liability", "ip"], "positions": {"liability": "approved", "ip": "template"}}, "expect": {"colour": "YELLOW", "set_by": "T4", "level": "decide_with_facts", "deciders": ["CFO + CEO"]}}

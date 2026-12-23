@@ -1,0 +1,48 @@
+schema = "legal-room/reserved@0.1"
+status = "ships_uncalibrated"
+source = "trade-tw@0.1.0"
+decider = "總經理 + 法務窗口"
+
+[R1]
+label = "超出公司本身的責任：無上限或被掏空的上限、間接損失、保證與擔保、高額違約金"
+enabled = true
+guarantee_above = 0
+articles_allow_guarantees = ""
+liquidated_damages_max_pct_of_order = 0
+consequential_loss_exclusion_required = true
+
+[R2]
+label = "交出智慧財產、品牌、模具與客戶資料"
+enabled = true
+
+[R3]
+label = "拿走公司的退路：獨家、最低採購、長期綁約、競業、不能終止的代理"
+enabled = true
+exclusivity_max_months = 0
+min_purchase_commitment_above = 0
+max_auto_renew_years = 1
+restrictive_max_months = 12
+
+[R4]
+label = "爭議到了執行不了的地方：外國法院專屬管轄、無法執行的仲裁地"
+enabled = true
+approved_forums = []
+carve_out_max_value = 0
+
+[R5]
+label = "對方是政府或受管制者，或貨物需要許可"
+enabled = true
+
+[R6]
+label = "重要維度沒有已核准的 playbook 列"
+enabled = true
+
+[S1]
+label = "出口管制、制裁與最終用途"
+enabled = true
+end_use_statement_above = 0
+
+[S2]
+label = "付款與信用曝險：超額放帳、先放單後收款、收款帳號變更"
+enabled = true
+bank_detail_change_callback_required = true

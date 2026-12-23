@@ -1,0 +1,1 @@
+{"room": "room-ladder", "findings": {"contract_type": "marketing", "value": 50000, "escalation_triggers": ["regulated_activity"]}, "expect": {"colour": "RED", "set_by": "E", "level": "check_with_legal"}}
